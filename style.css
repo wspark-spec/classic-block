@@ -82,3 +82,6 @@ button:active { transform: scale(.96); }
   .slot { height: calc(var(--cs) * 3 * 0.6 + 28px); }
 }
 
+
+h1 .by { font-size: .5em; font-weight: 600; opacity: .7; margin-left: .3em; }
+@media (max-width: 420px) { h1 .by { display: block; margin-left: 0; line-height: 1; } }

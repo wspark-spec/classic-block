@@ -1,4 +1,4 @@
-# 클래식블록 (Classic Block)
+# 클래식블록by박하준
 
 Place block pieces on an 8x8 grid, clear full rows and columns, and chase your best score.
 
