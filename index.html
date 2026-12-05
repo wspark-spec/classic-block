@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="클래식블록">
+<meta name="theme-color" content="#14122b">
+<title>클래식블록 · Classic Block</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314122b'/%3E%3Crect x='5' y='5' width='10' height='10' rx='2' fill='%23ffb703'/%3E%3Crect x='17' y='5' width='10' height='10' rx='2' fill='%232a2656'/%3E%3Crect x='5' y='17' width='10' height='10' rx='2' fill='%232a2656'/%3E%3Crect x='17' y='17' width='10' height='10' rx='2' fill='%23ffb703'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1>클래식<span>블록</span></h1>
+    <button id="mute" type="button" hidden aria-pressed="false">🔊</button>
+    <div class="scores">
+      <div class="score"><label>Score</label><b id="score">0</b></div>
+      <div class="score"><label>Best</label><b id="best">0</b></div>
+    </div>
+  </header>
+  <div id="board" role="grid" aria-label="Game board"></div>
+  <div id="combo" aria-live="polite"></div>
+  <div id="tray" aria-label="Piece tray"></div>
+  <div id="over" hidden>
+    <div class="card">
+      <h2>Game over</h2>
+      <p class="gname">클래식블록 · Classic Block</p>
+      <p>Score <b id="final">0</b></p>
+      <p class="newbest" id="newbest" hidden>New best!</p>
+      <button id="restart" type="button">Play again</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="ui.js"></script>
+</body>
+</html>
