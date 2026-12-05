@@ -14,11 +14,47 @@ const syncMute = () => {
   muteBtn.setAttribute('aria-pressed', m);
   muteBtn.setAttribute('aria-label', m ? 'Unmute sound' : 'Mute sound');
 };
+const store = {
+  get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
+};
 import('./sound.js').then((m) => {
   snd = m;
+  snd.setMuted(store.get('classicblock.mute') === 'off');
   muteBtn.hidden = false;
   syncMute();
-  muteBtn.addEventListener('click', () => { snd.setMuted(!snd.isMuted()); syncMute(); });
+  muteBtn.addEventListener('click', () => {
+    snd.setMuted(!snd.isMuted());
+    store.set('classicblock.mute', snd.isMuted() ? 'off' : 'on');
+    syncMute();
+  });
+}).catch(() => {});
+
+// background music: optional, restored mute state is applied before the first startMusic()
+let mus = null, musicOn = store.get('classicblock.music') !== 'off';
+const musicBtn = $('music');
+const syncMusic = () => {
+  musicBtn.textContent = musicOn ? '🎵' : '🎶';
+  musicBtn.classList.toggle('off', !musicOn);
+  musicBtn.setAttribute('aria-pressed', musicOn);
+  musicBtn.setAttribute('aria-label', musicOn ? 'Turn music off' : 'Turn music on');
+};
+// startMusic() is idempotent; call it on every input (down, up, touchend, key) so the gesture
+// that iOS accepts and a late-arriving import both get a chance. ponytail: no "is playing" API, so never stops retrying.
+const kickMusic = () => { try { if (musicOn) mus?.startMusic(); } catch {} };
+['pointerdown', 'pointerup', 'touchend', 'keydown'].forEach((t) => addEventListener(t, kickMusic, { capture: true, passive: true }));
+import('./music.js').then((m) => {
+  mus = m;
+  m.setMusicMuted(!musicOn);
+  musicBtn.hidden = false;
+  syncMusic();
+  musicBtn.addEventListener('click', () => {
+    musicOn = !musicOn;
+    store.set('classicblock.music', musicOn ? 'on' : 'off');
+    m.setMusicMuted(!musicOn);
+    syncMusic();
+    kickMusic();
+  });
 }).catch(() => {});
 import('./fx.js').then((m) => { fx = m; fxDo('initFx', document.body); }).catch(() => {});
 
@@ -129,7 +165,7 @@ function updateDrag(e) {
 }
 
 trayEl.addEventListener('pointerdown', (e) => {
-  const el = e.target.closest('.piece');
+  const el = e.target.closest('.slot')?.querySelector('.piece');
   if (!el || busy || drag || (e.pointerType === 'mouse' && e.button !== 0)) return;
   e.preventDefault();
   const i = +el.dataset.i, piece = state.tray[i];
@@ -160,6 +196,9 @@ const end = (e, commit) => {
 };
 trayEl.addEventListener('pointerup', (e) => end(e, true));
 trayEl.addEventListener('pointercancel', (e) => end(e, false));
+// right-click or any capture loss without pointerup must not leave the drag stuck
+trayEl.addEventListener('lostpointercapture', (e) => end(e, false));
+for (const el of [boardEl, trayEl]) el.addEventListener('contextmenu', (e) => e.preventDefault());
 
 // ---- placement + animation ----
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));

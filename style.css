@@ -62,6 +62,23 @@ h1 span { color: var(--accent); }
 button { min-height: 44px; margin-top: 16px; font: inherit; font-weight: 700; background: var(--accent); color: #231a00; border: 0; border-radius: 12px; padding: 12px 28px; cursor: pointer; }
 button:active { transform: scale(.96); }
 
-#mute { min-width: 44px; margin-top: 0; background: var(--panel); border: 0; border-radius: 10px; color: inherit; font-size: 1.1rem; padding: 6px 10px; cursor: pointer; margin-left: auto; margin-right: 8px; }
+#mute, #music { min-width: 44px; min-height: 44px; margin-top: 0; background: var(--panel); border: 0; border-radius: 10px; color: inherit; font-size: 1.1rem; padding: 6px 10px; cursor: pointer; margin-right: 6px; }
+#mute { margin-left: auto; }
+#music.off { opacity: .55; }
+[hidden] { display: none !important; }
 .gname { opacity: .7; font-size: .9rem !important; }
-@media (max-width: 360px) { h1 { font-size: 1.2rem; } .score { min-width: 56px; padding: 4px 8px; } .scores { gap: 4px; } #mute { margin-right: 4px; } }
+@media (max-width: 420px) { h1 { font-size: 1.25rem; } .score { min-width: 56px; padding: 4px 8px; } .scores { gap: 4px; } header { gap: 4px; } }
+@media (max-width: 380px) { h1 { font-size: 1.1rem; } .score { min-width: 50px; padding: 4px 6px; } .scores { gap: 4px; } #mute, #music { margin-right: 4px; padding: 6px 8px; } }
+
+/* landscape phones: board left, header + tray right */
+@media (orientation: landscape) and (max-height: 520px) {
+  :root { --cs: min(calc((100vh - 24px - 9 * var(--gap)) / 8), 52px); --ts: calc(var(--cs) * 0.6); }
+  @supports (height: 100dvh) { :root { --cs: min(calc((100dvh - 24px - 9 * var(--gap)) / 8), 52px); } }
+  #app { max-width: none; height: 100%; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto 1fr; align-content: center; column-gap: 16px; row-gap: 10px; padding: 12px calc(12px + env(safe-area-inset-right)) 12px calc(12px + env(safe-area-inset-left)); }
+  #board { grid-column: 1; grid-row: 1 / 4; align-self: center; }
+  header { grid-column: 2; grid-row: 1; flex-wrap: wrap; }
+  #combo { grid-column: 2; grid-row: 2; margin: 0; text-align: center; }
+  #tray { grid-column: 2; grid-row: 3; align-self: start; }
+  .slot { height: calc(var(--cs) * 3 * 0.6 + 28px); }
+}
+
